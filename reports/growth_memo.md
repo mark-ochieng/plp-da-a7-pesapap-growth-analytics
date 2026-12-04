@@ -13,6 +13,7 @@ The A/B experiment showed that Group B achieved a 13.81% conversion rate compare
 The experiment suggests that the treatment can improve user conversion. Improving conversion and re-engaging inactive customers could increase transaction activity and overall business value.
 
 The Champions segment contains 641 customers who demonstrate strong recent and frequent transaction behaviour.
+Based on the observed conversion rates, Group B generated approximately 33 additional conversions per 1,000 users compared with Group A. If this effect is maintained during a controlled rollout, it could meaningfully improve customer acquisition and activation outcomes.
 
 ## Recommendation
 
