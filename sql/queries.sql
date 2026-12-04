@@ -48,3 +48,16 @@ JOIN users u
 WHERE t.txn_date >= u.signup_date
 GROUP BY t.product
 ORDER BY total_transaction_value DESC;
+
+-- Question (d): Calculate average transaction amount by product
+
+SELECT
+    t.product,
+    COUNT(t.txn_id) AS total_transactions,
+    ROUND(AVG(t.amount), 2) AS average_transaction_amount
+FROM transactions t
+JOIN users u
+    ON t.user_id = u.user_id
+WHERE t.txn_date >= u.signup_date
+GROUP BY t.product
+ORDER BY average_transaction_amount DESC;
