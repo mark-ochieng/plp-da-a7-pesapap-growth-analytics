@@ -94,3 +94,40 @@ JOIN users u
 WHERE t.txn_date >= u.signup_date
 GROUP BY strftime('%Y-%m', t.txn_date)
 ORDER BY transaction_month;
+
+-- Question (g): Compare monthly transaction value with the previous month
+
+WITH monthly_revenue AS (
+    SELECT
+        strftime('%Y-%m', t.txn_date) AS transaction_month,
+        SUM(t.amount) AS total_revenue
+    FROM transactions t
+    JOIN users u
+        ON t.user_id = u.user_id
+    WHERE t.txn_date >= u.signup_date
+    GROUP BY strftime('%Y-%m', t.txn_date)
+),
+
+revenue_comparison AS (
+    SELECT
+        transaction_month,
+        total_revenue,
+        LAG(total_revenue) OVER (
+            ORDER BY transaction_month
+        ) AS previous_month_revenue
+    FROM monthly_revenue
+)
+
+SELECT
+    transaction_month,
+    ROUND(total_revenue, 2) AS total_revenue,
+    ROUND(previous_month_revenue, 2) AS previous_month_revenue,
+    ROUND(total_revenue - previous_month_revenue, 2) AS revenue_change,
+    CASE
+        WHEN previous_month_revenue IS NULL THEN 'No Previous Month'
+        WHEN total_revenue > previous_month_revenue THEN 'Growth'
+        WHEN total_revenue < previous_month_revenue THEN 'Decline'
+        ELSE 'No Change'
+    END AS growth_status
+FROM revenue_comparison
+ORDER BY transaction_month;
