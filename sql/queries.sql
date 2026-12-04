@@ -61,3 +61,22 @@ JOIN users u
 WHERE t.txn_date >= u.signup_date
 GROUP BY t.product
 ORDER BY average_transaction_amount DESC;
+
+-- Question (e): Identify the top 10 users by transaction value
+
+SELECT
+    u.user_id,
+    u.county,
+    u.acquisition_channel,
+    COUNT(t.txn_id) AS total_transactions,
+    ROUND(SUM(t.amount), 2) AS total_transaction_value
+FROM users u
+JOIN transactions t
+    ON u.user_id = t.user_id
+WHERE t.txn_date >= u.signup_date
+GROUP BY
+    u.user_id,
+    u.county,
+    u.acquisition_channel
+ORDER BY total_transaction_value DESC
+LIMIT 10;
