@@ -17,3 +17,12 @@ SELECT
 FROM transactions t
 JOIN users u
     ON t.user_id = u.user_id;
+
+-- Question (a): Count registered users in each county
+
+SELECT
+    county,
+    COUNT(user_id) AS total_users
+FROM users
+GROUP BY county
+ORDER BY total_users DESC;
