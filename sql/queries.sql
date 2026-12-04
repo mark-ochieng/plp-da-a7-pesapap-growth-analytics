@@ -1,0 +1,19 @@
+-- Validation: Identify transactions occurring before user signup
+
+SELECT
+    COUNT(*) AS total_transactions,
+    SUM(
+        CASE
+            WHEN t.txn_date < u.signup_date THEN 1
+            ELSE 0
+        END
+    ) AS before_signup_transactions,
+    SUM(
+        CASE
+            WHEN t.txn_date >= u.signup_date THEN 1
+            ELSE 0
+        END
+    ) AS valid_transactions
+FROM transactions t
+JOIN users u
+    ON t.user_id = u.user_id;
