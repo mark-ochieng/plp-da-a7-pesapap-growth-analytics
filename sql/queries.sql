@@ -131,3 +131,41 @@ SELECT
     END AS growth_status
 FROM revenue_comparison
 ORDER BY transaction_month;
+
+-- Question (h): Analyse cumulative user registrations over time
+
+WITH monthly_signups AS (
+    SELECT
+        strftime('%Y-%m', signup_date) AS signup_month,
+        COUNT(user_id) AS new_users
+    FROM users
+    GROUP BY strftime('%Y-%m', signup_date)
+),
+
+signup_growth AS (
+    SELECT
+        signup_month,
+        new_users,
+        SUM(new_users) OVER (
+            ORDER BY signup_month
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ) AS cumulative_users,
+        LAG(new_users) OVER (
+            ORDER BY signup_month
+        ) AS previous_month_signups
+    FROM monthly_signups
+)
+
+SELECT
+    signup_month,
+    new_users,
+    cumulative_users,
+    previous_month_signups,
+    CASE
+        WHEN previous_month_signups IS NULL THEN 'No Previous Month'
+        WHEN new_users > previous_month_signups THEN 'Growth'
+        WHEN new_users < previous_month_signups THEN 'Decline'
+        ELSE 'No Change'
+    END AS signup_growth_status
+FROM signup_growth
+ORDER BY signup_month;
