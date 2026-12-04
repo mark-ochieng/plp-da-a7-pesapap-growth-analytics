@@ -35,3 +35,16 @@ SELECT
 FROM users
 GROUP BY acquisition_channel
 ORDER BY total_users DESC;
+
+-- Question (c): Calculate total transaction value by product
+
+SELECT
+    t.product,
+    COUNT(t.txn_id) AS total_transactions,
+    SUM(t.amount) AS total_transaction_value
+FROM transactions t
+JOIN users u
+    ON t.user_id = u.user_id
+WHERE t.txn_date >= u.signup_date
+GROUP BY t.product
+ORDER BY total_transaction_value DESC;
