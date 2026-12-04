@@ -80,3 +80,17 @@ GROUP BY
     u.acquisition_channel
 ORDER BY total_transaction_value DESC
 LIMIT 10;
+
+-- Question (f): Calculate monthly transaction volume and value
+
+SELECT
+    strftime('%Y-%m', t.txn_date) AS transaction_month,
+    COUNT(t.txn_id) AS total_transactions,
+    ROUND(SUM(t.amount), 2) AS total_transaction_value,
+    ROUND(AVG(t.amount), 2) AS average_transaction_value
+FROM transactions t
+JOIN users u
+    ON t.user_id = u.user_id
+WHERE t.txn_date >= u.signup_date
+GROUP BY strftime('%Y-%m', t.txn_date)
+ORDER BY transaction_month;
